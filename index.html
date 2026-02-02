@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCOPE Club Recruitment | Code Your Way In</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Monaco', 'Consolas', monospace;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            color: #3b82f6;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+            font-size: 14px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.1; }
+            90% { opacity: 0.1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+        }
+
+        /* Landing section */
+        .landing {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .scope-logo-main {
+            max-height: 80px;
+            width: auto;
+            filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .logo-separator {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, #64748b, transparent);
+            opacity: 0.8;
+        }
+
+        .college-logo {
+            max-height: 80px;
+            width: auto;
+            filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.2));
+            transition: all 0.3s ease;
+        }
+
+        .scope-logo-main:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.4));
+        }
+
+        .college-logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.4));
+        }
+
+        .typing-text {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            min-height: 2rem;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.5rem;
+            background: #3b82f6;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .start-btn {
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+        }
+
+        .start-btn:active {
+            transform: translateY(0);
+        }
+
+        .club-description {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .club-description h3 {
+            color: #3b82f6;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .club-description p {
+            color: #e2e8f0;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .club-description .highlight {
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .club-description .contact-info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid #3b82f6;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .club-description .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+
+        .club-description .contact-info a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        .club-description .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Form section */
+        .form-section {
+            display: none;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .form-title {
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        .form-subtitle {
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        .code-form {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #3b82f6;
+            font-weight: 500;
+            word-wrap: break-word;
+            line-height: 1.4;
+        }
+
+        .form-label::before {
+            content: '> ';
+            color: #10b981;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            color: #e2e8f0;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item:hover {
+            background: #334155;
+            border-color: #3b82f6;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 0.5rem;
+            accent-color: #3b82f6;
+        }
+
+        .platform-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .platform-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .platform-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Department questions styling */
+        .department-questions {
+            display: none;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #475569;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .department-questions.show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Success section */
+        .success-section {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .success-section.active {
+            display: flex;
+        }
+
+        .success-logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .success-logo {
+            max-width: 300px;
+            max-height: 300px;
+            width: auto;
+            height: auto;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 30px rgba(16, 185, 129, 0.4));
+            animation: successGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes successGlow {
+            0% { filter: drop-shadow(0 0 30px rgba(16, 185, 129, 0.4)); }
+            100% { filter: drop-shadow(0 0 40px rgba(16, 185, 129, 0.6)); }
+        }
+
+        .success-status {
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 1.4rem;
+            color: #10b981;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .success-title {
+            font-size: 3rem;
+            color: #3b82f6;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .success-message {
+            font-size: 1.3rem;
+            color: #e2e8f0;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .success-submessage {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            margin-bottom: 3rem;
+            line-height: 1.5;
+            max-width: 500px;
+        }
+
+        .success-highlight {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .success-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            margin-top: 2rem;
+            max-width: 500px;
+        }
+
+        .success-card h4 {
+            color: #3b82f6;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-card p {
+            color: #94a3b8;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .logo-container {
+                gap: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .scope-logo-main {
+                max-height: 65px;
+            }
+
+            .logo-separator {
+                height: 45px;
+            }
+
+            .college-logo {
+                max-height: 65px;
+            }
+
+            .typing-text {
+                font-size: 1.2rem;
+            }
+
+            .form-title {
+                font-size: 2rem;
+            }
+
+            .form-section {
+                padding: 1rem;
+            }
+
+            .code-form {
+                padding: 1.5rem;
+            }
+
+            .form-label {
+                font-size: 0.9rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+
+
+            .platform-group {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .checkbox-item {
+                padding: 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .form-input, .form-select, .form-textarea {
+                padding: 1rem;
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+
+            .submit-btn {
+                padding: 1.2rem 2rem;
+                font-size: 1.1rem;
+            }
+
+            .department-questions {
+                margin-top: 1.5rem;
+                padding-top: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-container {
+                gap: 0.8rem;
+            }
+
+            .scope-logo-main {
+                max-height: 55px;
+            }
+
+            .logo-separator {
+                height: 35px;
+            }
+
+            .college-logo {
+                max-height: 55px;
+            }
+
+
+
+            .form-label {
+                font-size: 0.85rem;
+            }
+
+            .form-header {
+                margin-bottom: 2rem;
+            }
+
+            .form-title {
+                font-size: 1.8rem;
+            }
+
+            .form-subtitle {
+                font-size: 1rem;
+            }
+
+            .success-section {
+                padding: 2rem 1rem;
+            }
+
+            .success-logo {
+                max-width: 200px;
+                max-height: 200px;
+            }
+
+            .success-status {
+                font-size: 1rem;
+                letter-spacing: 1.5px;
+            }
+
+            .success-title {
+                font-size: 2rem;
+            }
+
+            .success-message {
+                font-size: 1rem;
+            }
+
+            .success-submessage {
+                font-size: 0.9rem;
+            }
+
+            .success-card {
+                padding: 1.2rem;
+                margin-top: 1.2rem;
+            }
+
+            .success-card h4 {
+                font-size: 1.1rem;
+            }
+
+            .success-card p {
+                font-size: 0.9rem;
+            }
+
+            .club-description {
+                margin: 1.5rem auto;
+                padding: 1.5rem;
+            }
+
+            .club-description h3 {
+                font-size: 1.2rem;
+            }
+
+            .club-description p {
+                font-size: 0.9rem;
+            }
+
+            .club-description .contact-info {
+                padding: 0.8rem;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #475569;
+            border-radius: 50%;
+            border-top-color: #3b82f6;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Landing Section -->
+        <section class="landing" id="landing">
+            <div class="logo-container">
+                <img src="scope_logo-removebg-preview.png" alt="SCOPE Club Logo" class="scope-logo-main">
+                <div class="logo-separator"></div>
+                <img src="college-logo.png" alt="MLRIT College Logo" class="college-logo">
+            </div>
+            <div class="typing-text" id="typingText">
+                <span class="cursor" id="cursor"></span>
+            </div>
+            
+            <div class="club-description">
+                <h3>Ready to step beyond the classroom?</h3>
+                <p>Here's your chance to be part of something bigger.</p>
+                
+                <p>Fill out the details and let us know what you bring to the table.<br>
+                <span class="highlight">Let this be the start of something amazing.</span></p>
+                
+                <div class="contact-info">
+                    <p><strong>📱 DM us on Instagram:</strong> <a href="https://instagram.com/mlrit_scope" target="_blank">@mlrit_scope</a></p>
+                    <p><strong>📧 Email:</strong> <a href="mailto:scopeclub@mlrit.ac.in">scopeclub@mlrit.ac.in</a></p>
+                </div>
+                
+                <p style="text-align: center; color: #10b981; font-weight: bold; margin-bottom: 0;">Let's build, create, and grow — together.</p>
+            </div>
+            
+            <button class="start-btn" id="startBtn">
+                Initialize Recruitment Process
+            </button>
+        </section>
+
+        <!-- Form Section -->
+        <section class="form-section" id="formSection">
+            <div class="form-header">
+                <h1 class="form-title">JOIN_SCOPE.exe</h1>
+                <p class="form-subtitle">// Fill out the form below to compile your application</p>
+            </div>
+
+            <form class="code-form" id="recruitmentForm">
+                <div class="form-group">
+                    <label class="form-label" for="name">FULL_NAME</label>
+                    <input type="text" class="form-input" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">EMAIL_ADDRESS(college email)</label>
+                    <input type="email" class="form-input" id="email" name="email" 
+                           placeholder="e.g., 24r21a0501@mlrit.ac.in" 
+                           required>
+                    <div class="email-error" id="emailError" style="display: none; color: #ef4444; font-size: 0.85rem; margin-top: 0.5rem;">
+                        Please use your MLRIT college email address (@mlrit.ac.in)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="rollNumber">ROLL_NUMBER</label>
+                    <input type="text" class="form-input" id="rollNumber" name="rollNumber" 
+                           placeholder="e.g., 24R21A0501" required>
+                </div>
+
+
+
+                <div class="form-group">
+                    <label class="form-label" for="branch">BRANCH</label>
+                    <select class="form-select" id="branch" name="branch" required>
+                        <option value="">-- Select Branch --</option>
+                        <option value="AERO">Aeronautical Engineering</option>
+                        <option value="AIML">Artificial Intelligence and Machine Learning</option>
+                        <option value="CSE">Computer Science & Engineering</option>
+                        <option value="CSIT">Computer Science and Information Technology</option>
+                        <option value="CSD">CSE - Data Science</option>
+                        <option value="CSAIML">CSE AI & ML</option>
+                        <option value="EEE">Electrical and Electronics Engineering</option>
+                        <option value="ECE">Electronics and Communication Engineering</option>
+                        <option value="IT">Information Technology</option>
+                        <option value="MECH">Mechanical Engineering</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="cgpa">CURRENT_CGPA</label>
+                    <input type="number" class="form-input" id="cgpa" name="cgpa" 
+                           min="0" max="10" step="0.01" placeholder="e.g., 8.75" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="activeBacklogs">ACTIVE_BACKLOGS</label>
+                    <input type="number" class="form-input" id="activeBacklogs" name="activeBacklogs" 
+                           min="0" placeholder="Enter number of active backlogs (0 if none)" required>
+                </div>
+
+
+
+
+
+                <div class="form-group">
+                    <label class="form-label" for="department">DEPARTMENT_SELECTION</label>
+                    <select class="form-select" id="department" name="department" required>
+                        <option value="">-- Select Department --</option>
+                        <option value="technical">Technical</option>
+                        <option value="graphic">Graphic Designing</option>
+                        <option value="photography">Photography and Videography</option>
+                        <option value="external">External Affairs (Content, Promotion, Operation)</option>
+                    </select>
+                </div>
+
+                <!-- Technical Department Questions -->
+                <div class="department-questions" id="technical-questions">
+                    <div class="form-group">
+                        <label class="form-label" for="whyTechnical">WHY_TECHNICAL_TEAM</label>
+                        <textarea class="form-textarea" id="whyTechnical" name="whyTechnical" 
+                                  placeholder="// Why are you interested in joining the technical team?"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="technicalSkills">TECHNICAL_SKILLS</label>
+                        <textarea class="form-textarea" id="technicalSkills" name="technicalSkills" 
+                                  placeholder="// What programming languages and technical skills are you proficient in?"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="projects">PROJECTS_WORKED_ON</label>
+                        <textarea class="form-textarea" id="projects" name="projects" 
+                                  placeholder="// Have you worked on any projects? If yes, please describe them briefly."
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="projectLinks">PROJECT_LINKS</label>
+                        <input type="text" class="form-input" id="projectLinks" name="projectLinks" 
+                               placeholder="Please provide links to your projects. If none, type 'None'">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="githubProfileTechnical" id="githubLabelTechnical">GITHUB_PROFILE</label>
+                        <input type="text" class="form-input" id="githubProfileTechnical" name="githubProfileTechnical" 
+                               placeholder="Your GitHub profile URL (e.g., https://github.com/username)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="linkedinProfileTechnical" id="linkedinLabelTechnical">LINKEDIN_PROFILE</label>
+                        <input type="text" class="form-input" id="linkedinProfileTechnical" name="linkedinProfileTechnical" 
+                               placeholder="Your LinkedIn profile URL (e.g., https://linkedin.com/in/username)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="technicalRating">TECHNICAL_SKILLS_RATING</label>
+                        <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 1rem;">
+                            // Rate your technical skills on a scale of 1-10
+                        </p>
+                        <select class="form-select" id="technicalRating" name="technicalRating" required>
+                            <option value="">-- Select Rating --</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Graphic Designing Department Questions -->
+                <div class="department-questions" id="graphic-questions">
+                    <div class="form-group">
+                        <label class="form-label" for="whyGraphic">WHY_GRAPHIC_DESIGN_TEAM</label>
+                        <textarea class="form-textarea" id="whyGraphic" name="whyGraphic" 
+                                  placeholder="// Why are you interested in joining the Graphic Designing team?"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="designTools">DESIGN_TOOLS_AND_APPS</label>
+                        <textarea class="form-textarea" id="designTools" name="designTools" 
+                                  placeholder="// What design tools or apps are you proficient in?"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="designExperience">DESIGN_EXPERIENCE</label>
+                        <select class="form-select" id="designExperience" name="designExperience" required>
+                            <option value="">-- Select --</option>
+                            <option value="Yes">Yes - I have created designs before</option>
+                            <option value="No">No - I haven't created designs before</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="designLinks">DESIGN_PORTFOLIO_LINKS</label>
+                        <input type="text" class="form-input" id="designLinks" name="designLinks" 
+                               placeholder="If yes, provide links to your designs. If no, type 'None'">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="githubProfileGraphic" id="githubLabelGraphic">GITHUB_PROFILE (optional)</label>
+                        <input type="text" class="form-input" id="githubProfileGraphic" name="githubProfileGraphic" 
+                               placeholder="Your GitHub profile URL (e.g., https://github.com/username)">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="linkedinProfileGraphic" id="linkedinLabelGraphic">LINKEDIN_PROFILE (optional)</label>
+                        <input type="text" class="form-input" id="linkedinProfileGraphic" name="linkedinProfileGraphic" 
+                               placeholder="Your LinkedIn profile URL (e.g., https://linkedin.com/in/username)">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="designRating">DESIGN_SKILLS_RATING</label>
+                        <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 1rem;">
+                            // Rate your design skills on a scale of 1-10
+                        </p>
+                        <select class="form-select" id="designRating" name="designRating" required>
+                            <option value="">-- Select Rating --</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Photography and Videography Department Questions -->
+                <div class="department-questions" id="photography-questions">
+                    <div class="form-group">
+                        <label class="form-label" for="whyPhotography">WHY_PHOTO_VIDEO_TEAM</label>
+                        <textarea class="form-textarea" id="whyPhotography" name="whyPhotography" 
+                                  placeholder="// Why are you interested in joining the Photography and Videography team?"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="editingTools">EDITING_TOOLS_AND_APPS</label>
+                        <textarea class="form-textarea" id="editingTools" name="editingTools" 
+                                  placeholder="// What editing tools or apps are you proficient in?"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">SHOOTING_DEVICES</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="shootingDevices" value="DSLR">
+                                <span>DSLR</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="shootingDevices" value="Phone">
+                                <span>Phone</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="shootingDevices" value="GoPro">
+                                <span>GoPro</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="shootingDevices" value="Other">
+                                <span>Other</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">PHOTO_VIDEO_WORKS</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="photoVideoWorks" value="Reels">
+                                <span>Reels</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="photoVideoWorks" value="Shorts">
+                                <span>Shorts</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="photoVideoWorks" value="Editing">
+                                <span>Editing</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="photoVideoWorks" value="Photography">
+                                <span>Photography</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="photoVideoLinks">PORTFOLIO_LINKS</label>
+                        <input type="text" class="form-input" id="photoVideoLinks" name="photoVideoLinks" 
+                               placeholder="Share links to your previous works (Instagram, Google Drive, Portfolio). If none, type 'None'">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="githubProfilePhotography" id="githubLabelPhotography">GITHUB_PROFILE (optional)</label>
+                        <input type="text" class="form-input" id="githubProfilePhotography" name="githubProfilePhotography" 
+                               placeholder="Your GitHub profile URL (e.g., https://github.com/username)">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="linkedinProfilePhotography" id="linkedinLabelPhotography">LINKEDIN_PROFILE (optional)</label>
+                        <input type="text" class="form-input" id="linkedinProfilePhotography" name="linkedinProfilePhotography" 
+                               placeholder="Your LinkedIn profile URL (e.g., https://linkedin.com/in/username)">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="photoVideoRating">PHOTO_VIDEO_SKILLS_RATING</label>
+                        <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 1rem;">
+                            // Rate your Photography and Videography skills on a scale of 1-10
+                        </p>
+                        <select class="form-select" id="photoVideoRating" name="photoVideoRating" required>
+                            <option value="">-- Select Rating --</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- External Affairs Department Questions -->
+                <div class="department-questions" id="external-questions">
+                    <div class="form-group">
+                        <label class="form-label" for="whyExternal">WHY_EXTERNAL_AFFAIRS_TEAM</label>
+                        <textarea class="form-textarea" id="whyExternal" name="whyExternal" 
+                                  placeholder="// Why are you interested in joining the External Affairs team?"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">EXTERNAL_AFFAIRS_ROLE</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="externalRole" value="Content Creation">
+                                <span>Content Creation</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="externalRole" value="Promotion">
+                                <span>Promotion</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="externalRole" value="Operation">
+                                <span>Operation</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="externalRole" value="Social Media Management">
+                                <span>Social Media Management</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="externalSkills">RELEVANT_SKILLS_AND_EXPERIENCE</label>
+                        <textarea class="form-textarea" id="externalSkills" name="externalSkills" 
+                                  placeholder="// What skills and experience do you have relevant to External Affairs?"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="externalProjects">PREVIOUS_WORK_EXPERIENCE</label>
+                        <textarea class="form-textarea" id="externalProjects" name="externalProjects" 
+                                  placeholder="// Any previous work in content creation, promotion, or operations?"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="externalLinks">WORK_PORTFOLIO_LINKS</label>
+                        <input type="text" class="form-input" id="externalLinks" name="externalLinks" 
+                               placeholder="Share links to your previous work (if any). If none, type 'None'">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="githubProfileExternal" id="githubLabelExternal">GITHUB_PROFILE (optional)</label>
+                        <input type="text" class="form-input" id="githubProfileExternal" name="githubProfileExternal" 
+                               placeholder="Your GitHub profile URL (e.g., https://github.com/username)">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="linkedinProfileExternal" id="linkedinLabelExternal">LINKEDIN_PROFILE (optional)</label>
+                        <input type="text" class="form-input" id="linkedinProfileExternal" name="linkedinProfileExternal" 
+                               placeholder="Your LinkedIn profile URL (e.g., https://linkedin.com/in/username)">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="externalRating">COMMUNICATION_SKILLS_RATING</label>
+                        <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 1rem;">
+                            // Rate your Communication skills on a scale of 1-10
+                        </p>
+                        <select class="form-select" id="externalRating" name="externalRating" required>
+                            <option value="">-- Select Rating --</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="awsPreference">AWS_CLUB_PREFERENCE</label>
+                    <select class="form-select" id="awsPreference" name="awsPreference" required>
+                        <option value="">-- Select --</option>
+                        <option value="Yes">Yes - I'm interested in AWS Club</option>
+                        <option value="No">No - I'm not interested in AWS Club</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="whyScope">WHY_SCOPE_CLUB</label>
+                    <textarea class="form-textarea" id="whyScope" name="whyScope" 
+                              placeholder="// Tell us why you want to join SCOPE and what you hope to achieve..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Compile & Submit Application
+                </button>
+            </form>
+        </section>
+
+        <!-- Success Section -->
+        <section class="success-section" id="successSection">
+            <div class="success-logo-container">
+                <img src="scope_logo-removebg-preview.png" alt="SCOPE Club Logo" class="success-logo">
+                <div class="success-status">Application Submitted Successfully!</div>
+            </div>
+            <h1 class="success-title">Thank You for Applying!</h1>
+            <p class="success-message">
+                Your recruitment application has been <span class="success-highlight">successfully submitted</span> and compiled in our database.
+            </p>
+            <p class="success-submessage">
+                Our team will carefully review your application and get back to you soon with the next steps in the recruitment process.
+            </p>
+            
+            <div class="success-card">
+                <h4>📧 What happens next?</h4>
+                <p>
+                    • We'll review all applications<br>
+                    • Shortlisted candidates will be contacted via email & whatsapp<br>
+                    • Interview schedules will be shared based on your exam dates<br>
+                    • Follow <strong>@mlrit_scope</strong> for updates
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+
+    <script>
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Function to submit data to Firebase
+        function submitToFirebase(data) {
+            return db.collection('applications').add(data)
+                .then((docRef) => {
+                    console.log("Document written with ID: ", docRef.id);
+                    return docRef.id;
+                })
+                .catch((error) => {
+                    console.error("Error adding document: ", error);
+                    throw error;
+                });
+        }
+
+        // Typing animation
+        const texts = [
+            "Welcome to SCOPE Club MLRIT",
+            "Where competitive programming meets innovation",
+            "Ready to code your future?",
+            "Join us in building tomorrow's solutions"
+        ];
+        
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function typeText() {
+            const currentText = texts[textIndex];
+            const typingElement = document.getElementById('typingText');
+            const cursor = document.getElementById('cursor');
+            
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            typingElement.appendChild(cursor);
+            
+            let speed = isDeleting ? 50 : 100;
+            
+            if (!isDeleting && charIndex === currentText.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+            }
+            
+            setTimeout(typeText, speed);
+        }
+        
+        // Background particles
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            const symbols = ['{}', '[]', '()', '<>', '&&', '||', '==', '!=', '++', '--', '->', '=>'];
+            
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                
+                particles.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 20000);
+            }, 1000);
+        }
+        
+        // Form handling
+        document.getElementById('startBtn').addEventListener('click', function() {
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('formSection').classList.add('active');
+            // Scroll to top when transitioning to form
+            window.scrollTo(0, 0);
+        });
+
+        // Email validation
+        document.getElementById('email').addEventListener('input', function() {
+            const email = this.value;
+            const emailError = document.getElementById('emailError');
+            
+            if (email && !email.endsWith('@mlrit.ac.in')) {
+                emailError.style.display = 'block';
+                this.style.borderColor = '#ef4444';
+            } else if (email && email.endsWith('@mlrit.ac.in')) {
+                emailError.style.display = 'none';
+                this.style.borderColor = '#10b981';
+            } else {
+                emailError.style.display = 'none';
+                this.style.borderColor = '#475569';
+            }
+        });
+
+
+
+        // Department selection handling
+        document.getElementById('department').addEventListener('change', function() {
+            const selectedDepartment = this.value;
+            
+            // Hide all department question sections
+            document.querySelectorAll('.department-questions').forEach(section => {
+                section.classList.remove('show');
+                // Remove required attribute from all department-specific fields
+                section.querySelectorAll('input, textarea, select').forEach(field => {
+                    field.removeAttribute('required');
+                });
+            });
+            
+            // Show selected department questions
+            if (selectedDepartment) {
+                const questionsSection = document.getElementById(selectedDepartment + '-questions');
+                if (questionsSection) {
+                    // Add the show class immediately
+                    questionsSection.classList.add('show');
+                    // Add required attribute back to visible fields that should be required
+                    questionsSection.querySelectorAll('textarea, select').forEach(field => {
+                        if (field.name !== 'projectLinks' && field.name !== 'designLinks' && 
+                            field.name !== 'photoVideoLinks' && field.name !== 'externalLinks') {
+                            field.setAttribute('required', '');
+                        }
+                    });
+                }
+            }
+            // Handle GitHub/LinkedIn required/optional
+            // Technical
+            if (selectedDepartment === 'technical') {
+                document.getElementById('githubProfileTechnical').setAttribute('required', '');
+                document.getElementById('linkedinProfileTechnical').setAttribute('required', '');
+                document.getElementById('githubLabelTechnical').innerText = 'GITHUB_PROFILE';
+                document.getElementById('linkedinLabelTechnical').innerText = 'LINKEDIN_PROFILE';
+            } else {
+                // Remove required from all other department GitHub/LinkedIn fields and update label
+                const deptIds = ['Graphic', 'Photography', 'External'];
+                deptIds.forEach(dept => {
+                    const github = document.getElementById('githubProfile' + dept);
+                    const linkedin = document.getElementById('linkedinProfile' + dept);
+                    const githubLabel = document.getElementById('githubLabel' + dept);
+                    const linkedinLabel = document.getElementById('linkedinLabel' + dept);
+                    if (github) {
+                        github.removeAttribute('required');
+                        githubLabel.innerText = 'GITHUB_PROFILE (optional)';
+                    }
+                    if (linkedin) {
+                        linkedin.removeAttribute('required');
+                        linkedinLabel.innerText = 'LINKEDIN_PROFILE (optional)';
+                    }
+                });
+                // Also remove required from technical if switching away
+                document.getElementById('githubProfileTechnical').removeAttribute('required');
+                document.getElementById('linkedinProfileTechnical').removeAttribute('required');
+                document.getElementById('githubLabelTechnical').innerText = 'GITHUB_PROFILE (optional)';
+                document.getElementById('linkedinLabelTechnical').innerText = 'LINKEDIN_PROFILE (optional)';
+            }
+        });
+        
+        document.getElementById('recruitmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate email domain before submission
+            const email = document.getElementById('email').value;
+            
+            if (!email.endsWith('@mlrit.ac.in')) {
+                alert('Please use your MLRIT college email address (@mlrit.ac.in)');
+                document.getElementById('email').focus();
+                return;
+            }
+
+
+
+
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.textContent;
+            
+            // Show loading
+            submitBtn.innerHTML = '<span class="loading"></span> Compiling...';
+            submitBtn.disabled = true;
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = {};
+            
+            // Get basic form fields (always included)
+            const basicFields = ['name', 'email', 'rollNumber', 'branch', 'cgpa', 'activeBacklogs', 'department', 'awsPreference', 'whyScope'];
+            
+            // Get department-specific fields
+            const departmentFields = {
+                'technical': ['whyTechnical', 'technicalSkills', 'projects', 'projectLinks', 'githubProfileTechnical', 'linkedinProfileTechnical', 'technicalRating'],
+                'graphic': ['whyGraphic', 'designTools', 'designExperience', 'designLinks', 'githubProfileGraphic', 'linkedinProfileGraphic', 'designRating'],
+                'photography': ['whyPhotography', 'editingTools', 'shootingDevices', 'photoVideoWorks', 'photoVideoLinks', 'githubProfilePhotography', 'linkedinProfilePhotography', 'photoVideoRating'],
+                'external': ['whyExternal', 'externalRole', 'externalSkills', 'externalProjects', 'externalLinks', 'githubProfileExternal', 'linkedinProfileExternal', 'externalRating']
+            };
+            
+            const selectedDepartment = formData.get('department');
+            const allowedFields = [...basicFields, ...departmentFields[selectedDepartment] || []];
+            
+            // Only collect relevant fields
+            for (let [key, value] of formData.entries()) {
+                if (allowedFields.includes(key)) {
+                    if (key === 'shootingDevices' || key === 'photoVideoWorks' || key === 'externalRole' || key === 'clubPreference') {
+                        if (!data[key]) data[key] = [];
+                        data[key].push(value);
+                    } else {
+                        data[key] = value;
+                    }
+                }
+            }
+            
+            // Add timestamp
+            data.timestamp = new Date().toISOString();
+            data.status = 'pending';
+            
+            console.log('Form submitted:', data);
+            
+            // Submit to Firebase
+            submitToFirebase(data)
+                .then((docId) => {
+                    console.log('Successfully saved to Firebase with ID:', docId);
+                    
+                    // Show success page
+                    document.getElementById('formSection').classList.remove('active');
+                    document.getElementById('successSection').classList.add('active');
+                    
+                    // Scroll to top when transitioning to success page
+                    window.scrollTo(0, 0);
+                    
+                    // Reset form
+                    this.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Reset department questions
+                    document.querySelectorAll('.department-questions').forEach(section => {
+                        section.classList.remove('show');
+                    });
+                })
+                .catch((error) => {
+                    console.error('Error saving to Firebase:', error);
+                    alert('Error submitting application. Please try again.');
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                });
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            typeText();
+            createParticles();
+        });
+        
+        // Smooth effects for form elements (disabled on mobile to prevent shaking)
+        if (window.innerWidth > 768) {
+            document.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(element => {
+                element.addEventListener('focus', function() {
+                    this.style.transform = 'scale(1.01)';
+                });
+                
+                element.addEventListener('blur', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        }
+    </script>
+</body>
+</html> 

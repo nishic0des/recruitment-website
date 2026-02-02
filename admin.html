@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
+    <title>SCOPE Recruitment - Admin Panel</title>
+    <script src="admin-protection.js"></script>
+    <script src="firebase-config.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Monaco', 'Consolas', monospace;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #3b82f6;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #10b981, #059669);
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ef4444, #dc2626);
+        }
+
+        .applications {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .applications h2 {
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .application-card {
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .application-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .application-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #e2e8f0;
+        }
+
+        .application-department {
+            background: #3b82f6;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .application-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #3b82f6;
+        }
+
+        .error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            border-radius: 6px;
+            padding: 1rem;
+            color: #ef4444;
+            margin-bottom: 1rem;
+        }
+
+        .success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            border-radius: 6px;
+            padding: 1rem;
+            color: #10b981;
+            margin-bottom: 1rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1rem;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-tab.active {
+            background: #3b82f6;
+            border-color: #3b82f6;
+        }
+
+        .filter-tab:hover {
+            border-color: #3b82f6;
+        }
+
+        .application-section {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 6px;
+        }
+
+        .application-section h4 {
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #475569;
+            padding-bottom: 0.5rem;
+        }
+
+        .long-text {
+            white-space: pre-wrap;
+            line-height: 1.6;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 0.5rem;
+            background: #0f172a;
+            border-radius: 4px;
+            border: 1px solid #334155;
+        }
+
+        .department-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .detail-item {
+            background: #0f172a;
+            padding: 0.75rem;
+            border-radius: 4px;
+            border: 1px solid #334155;
+        }
+
+        .detail-item strong {
+            color: #10b981;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-item .value {
+            color: #e2e8f0;
+            word-break: break-word;
+        }
+
+        .detail-item .value a {
+            color: #3b82f6;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .detail-item .value a:hover {
+            text-decoration: underline;
+            color: #60a5fa;
+        }
+
+        .copy-link {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .copy-link:hover {
+            background: #1d4ed8;
+        }
+
+        .copy-link:active {
+            transform: scale(0.95);
+        }
+
+        .link-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .application-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .application-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .application-card.expanded {
+            background: #1e293b;
+            border-color: #3b82f6;
+        }
+
+        .application-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 1rem;
+            background: #1e293b;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .application-summary:hover {
+            background: #334155;
+        }
+
+        .application-full {
+            display: none;
+            padding: 1rem;
+            background: #0f172a;
+            border-radius: 6px;
+            margin-top: 1rem;
+        }
+
+        .application-full.show {
+            display: block;
+        }
+
+        .expand-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .expand-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SCOPE Recruitment Admin</h1>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalApplications">0</div>
+                <div class="stat-label">Total Applications</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="technicalCount">0</div>
+                <div class="stat-label">Technical</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="graphicCount">0</div>
+                <div class="stat-label">Graphic Design</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="photographyCount">0</div>
+                <div class="stat-label">Photography</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="externalCount">0</div>
+                <div class="stat-label">External Affairs</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-success" onclick="exportAllToExcel()">Export All to Excel</button>
+            <button class="btn" onclick="exportDepartmentToExcel('technical')">Export Technical</button>
+            <button class="btn" onclick="exportDepartmentToExcel('graphic')">Export Graphic Design</button>
+            <button class="btn" onclick="exportDepartmentToExcel('photography')">Export Photography</button>
+            <button class="btn" onclick="exportDepartmentToExcel('external')">Export External Affairs</button>
+            <button class="btn btn-warning" onclick="refreshData()">Refresh Data</button>
+        </div>
+
+        <div id="message"></div>
+
+        <div class="applications">
+            <h2>Applications</h2>
+            <div class="filter-tabs">
+                <div class="filter-tab active" onclick="filterApplications('all')">All</div>
+                <div class="filter-tab" onclick="filterApplications('technical')">Technical</div>
+                <div class="filter-tab" onclick="filterApplications('graphic')">Graphic Design</div>
+                <div class="filter-tab" onclick="filterApplications('photography')">Photography</div>
+                <div class="filter-tab" onclick="filterApplications('external')">External Affairs</div>
+            </div>
+            <div id="applicationsContainer">
+                <div class="loading">Loading applications...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+
+    <!-- SheetJS for Excel export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <script>
+        // Simple password protection
+        const ADMIN_PASSWORD = "vedanshsharma"; // Change this to your preferred password
+        
+        function checkPassword() {
+            const password = prompt("Enter admin password:");
+            if (password !== ADMIN_PASSWORD) {
+                alert("Access denied!");
+                window.location.href = "index.html";
+                return false;
+            }
+            return true;
+        }
+
+        // Check password on page load
+        if (!checkPassword()) {
+            throw new Error("Access denied");
+        }
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        let allApplications = [];
+        let currentFilter = 'all';
+
+        // Department display names
+        const departmentNames = {
+            technical: 'Technical',
+            graphic: 'Graphic Design',
+            photography: 'Photography & Videography',
+            external: 'External Affairs'
+        };
+
+        // Load applications on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadApplications();
+        });
+
+        function loadApplications() {
+            const container = document.getElementById('applicationsContainer');
+            container.innerHTML = '<div class="loading">Loading applications...</div>';
+            
+            db.collection('applications').orderBy('timestamp', 'desc').get()
+                .then((querySnapshot) => {
+                    allApplications = [];
+                    querySnapshot.forEach((doc) => {
+                        allApplications.push({
+                            id: doc.id,
+                            ...doc.data()
+                        });
+                    });
+                    
+                    updateStats();
+                    displayApplications();
+                })
+                .catch((error) => {
+                    console.error('Error loading applications:', error);
+                    showMessage('Error loading applications: ' + error.message, 'error');
+                });
+        }
+
+        function updateStats() {
+            const stats = {
+                total: allApplications.length,
+                technical: allApplications.filter(app => app.department === 'technical').length,
+                graphic: allApplications.filter(app => app.department === 'graphic').length,
+                photography: allApplications.filter(app => app.department === 'photography').length,
+                external: allApplications.filter(app => app.department === 'external').length
+            };
+
+            document.getElementById('totalApplications').textContent = stats.total;
+            document.getElementById('technicalCount').textContent = stats.technical;
+            document.getElementById('graphicCount').textContent = stats.graphic;
+            document.getElementById('photographyCount').textContent = stats.photography;
+            document.getElementById('externalCount').textContent = stats.external;
+        }
+
+        function formatLink(url) {
+            if (!url || url === 'Not provided' || url === 'None') {
+                return 'Not provided';
+            }
+            
+            // Check if it's a valid URL
+            if (url.startsWith('http://') || url.startsWith('https://')) {
+                return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a><button class="copy-link" onclick="copyToClipboard('${url}')">Copy</button>`;
+            } else if (url.includes('.') && !url.includes(' ')) {
+                // Assume it's a URL without protocol
+                const fullUrl = url.startsWith('www.') ? `https://${url}` : `https://${url}`;
+                return `<a href="${fullUrl}" target="_blank" rel="noopener noreferrer">${url}</a><button class="copy-link" onclick="copyToClipboard('${fullUrl}')">Copy</button>`;
+            } else {
+                return url;
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                // Show a brief success message
+                const button = event.target;
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.style.background = '#10b981';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '#3b82f6';
+                }, 1000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy link. Please copy manually.');
+            });
+        }
+
+        function toggleApplication(index) {
+            const appCard = document.querySelector(`[data-index="${index}"]`);
+            const appFull = document.getElementById(`app-${index}`);
+            const expandIcon = appCard.querySelector('.expand-icon');
+            
+            if (appFull.classList.contains('show')) {
+                appFull.classList.remove('show');
+                appCard.classList.remove('expanded');
+                expandIcon.classList.remove('expanded');
+            } else {
+                appFull.classList.add('show');
+                appCard.classList.add('expanded');
+                expandIcon.classList.add('expanded');
+            }
+        }
+
+        function getDepartmentDetails(app) {
+            let details = '';
+            
+            if (app.department === 'technical') {
+                details = `
+                    <div class="department-details">
+                        <div class="detail-item">
+                            <strong>Why Technical Team</strong>
+                            <div class="value">${app.whyTechnical || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Technical Skills</strong>
+                            <div class="value">${app.technicalSkills || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Projects Worked On</strong>
+                            <div class="value">${app.projects || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Project Links</strong>
+                            <div class="value">${formatLink(app.projectLinks)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Technical Skills Rating</strong>
+                            <div class="value">${app.technicalRating || 'Not provided'}/10</div>
+                        </div>
+                    </div>
+                `;
+            } else if (app.department === 'graphic') {
+                details = `
+                    <div class="department-details">
+                        <div class="detail-item">
+                            <strong>Why Graphic Design Team</strong>
+                            <div class="value">${app.whyGraphic || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Design Tools & Apps</strong>
+                            <div class="value">${app.designTools || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Design Experience</strong>
+                            <div class="value">${app.designExperience || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Design Portfolio Links</strong>
+                            <div class="value">${formatLink(app.designLinks)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Design Skills Rating</strong>
+                            <div class="value">${app.designRating || 'Not provided'}/10</div>
+                        </div>
+                    </div>
+                `;
+            } else if (app.department === 'photography') {
+                details = `
+                    <div class="department-details">
+                        <div class="detail-item">
+                            <strong>Why Photo/Video Team</strong>
+                            <div class="value">${app.whyPhotography || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Editing Tools & Apps</strong>
+                            <div class="value">${app.editingTools || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Shooting Devices</strong>
+                            <div class="value">${Array.isArray(app.shootingDevices) ? app.shootingDevices.join(', ') : app.shootingDevices || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Photo/Video Works</strong>
+                            <div class="value">${Array.isArray(app.photoVideoWorks) ? app.photoVideoWorks.join(', ') : app.photoVideoWorks || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Portfolio Links</strong>
+                            <div class="value">${formatLink(app.photoVideoLinks)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Photo/Video Skills Rating</strong>
+                            <div class="value">${app.photoVideoRating || 'Not provided'}/10</div>
+                        </div>
+                    </div>
+                `;
+            } else if (app.department === 'external') {
+                details = `
+                    <div class="department-details">
+                        <div class="detail-item">
+                            <strong>Why External Affairs Team</strong>
+                            <div class="value">${app.whyExternal || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>External Affairs Role</strong>
+                            <div class="value">${Array.isArray(app.externalRole) ? app.externalRole.join(', ') : app.externalRole || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Relevant Skills & Experience</strong>
+                            <div class="value">${app.externalSkills || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Previous Work Experience</strong>
+                            <div class="value">${app.externalProjects || 'Not provided'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Work Portfolio Links</strong>
+                            <div class="value">${formatLink(app.externalLinks)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Communication Skills Rating</strong>
+                            <div class="value">${app.externalRating || 'Not provided'}/10</div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            return details;
+        }
+
+        function displayApplications() {
+            const container = document.getElementById('applicationsContainer');
+            const filteredApps = currentFilter === 'all' ? allApplications : 
+                                allApplications.filter(app => app.department === currentFilter);
+
+            if (filteredApps.length === 0) {
+                container.innerHTML = '<div class="loading">No applications found.</div>';
+                return;
+            }
+
+            container.innerHTML = filteredApps.map((app, index) => `
+                <div class="application-card" data-index="${index}">
+                    <div class="application-summary" onclick="toggleApplication(${index})">
+                        <div>
+                            <div class="application-name">${app.name}</div>
+                            <div style="color: #94a3b8; font-size: 0.9rem;">
+                                ${app.email} • ${app.branch} • ${departmentNames[app.department] || app.department}
+                            </div>
+                        </div>
+                        <div class="expand-icon">▼</div>
+                    </div>
+                    
+                    <div class="application-full" id="app-${index}">
+                        <!-- Basic Information -->
+                        <div class="application-section">
+                            <h4>📋 Basic Information</h4>
+                            <div class="application-details">
+                                <div><strong>Email:</strong> <a href="mailto:${app.email}" target="_blank">${app.email}</a></div>
+                                <div><strong>Roll Number:</strong> ${app.rollNumber}</div>
+                                <div><strong>Branch:</strong> ${app.branch}</div>
+                                <div><strong>CGPA:</strong> ${app.cgpa}</div>
+                                <div><strong>Active Backlogs:</strong> ${app.activeBacklogs}</div>
+                                <div><strong>AWS Club Preference:</strong> ${app.awsPreference || 'Not specified'}</div>
+                                <div><strong>Applied:</strong> ${new Date(app.timestamp).toLocaleDateString()}</div>
+                            </div>
+                        </div>
+
+                        <!-- Professional Profiles -->
+                        <div class="application-section">
+                            <h4>🔗 Professional Profiles</h4>
+                            <div class="application-details">
+                                <div class="link-container">
+                                    <strong>GitHub:</strong> 
+                                    ${formatLink(app.githubProfileTechnical || app.githubProfileGraphic || app.githubProfilePhotography || app.githubProfileExternal)}
+                                </div>
+                                <div class="link-container">
+                                    <strong>LinkedIn:</strong> 
+                                    ${formatLink(app.linkedinProfileTechnical || app.linkedinProfileGraphic || app.linkedinProfilePhotography || app.linkedinProfileExternal)}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Department-Specific Information -->
+                        <div class="application-section">
+                            <h4>🎯 Department-Specific Details</h4>
+                            ${getDepartmentDetails(app)}
+                        </div>
+
+                        <!-- Why SCOPE -->
+                        <div class="application-section">
+                            <h4>💭 Why SCOPE Club</h4>
+                            <div class="application-details">
+                                <div class="long-text">${app.whyScope || 'Not provided'}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterApplications(department) {
+            currentFilter = department;
+            
+            // Update active tab
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            displayApplications();
+        }
+
+        function exportAllToExcel() {
+            if (allApplications.length === 0) {
+                showMessage('No applications to export', 'error');
+                return;
+            }
+
+            const wb = XLSX.utils.book_new();
+            
+            // Create separate sheets for each department
+            const departments = ['technical', 'graphic', 'photography', 'external'];
+            
+            departments.forEach(dept => {
+                const deptApplications = allApplications.filter(app => app.department === dept);
+                if (deptApplications.length > 0) {
+                    const ws = createWorksheet(deptApplications, dept);
+                    XLSX.utils.book_append_sheet(wb, ws, departmentNames[dept]);
+                }
+            });
+
+            // Create summary sheet
+            const summaryData = [
+                ['Department', 'Count'],
+                ['Technical', allApplications.filter(app => app.department === 'technical').length],
+                ['Graphic Design', allApplications.filter(app => app.department === 'graphic').length],
+                ['Photography & Videography', allApplications.filter(app => app.department === 'photography').length],
+                ['External Affairs', allApplications.filter(app => app.department === 'external').length],
+                ['Total', allApplications.length]
+            ];
+            
+            const summaryWs = XLSX.utils.aoa_to_sheet(summaryData);
+            XLSX.utils.book_append_sheet(wb, summaryWs, 'Summary');
+
+            // Export file
+            const fileName = `SCOPE_Recruitment_All_${new Date().toISOString().split('T')[0]}.xlsx`;
+            XLSX.writeFile(wb, fileName);
+            
+            showMessage(`Exported all applications to ${fileName}`, 'success');
+        }
+
+        function exportDepartmentToExcel(department) {
+            const deptApplications = allApplications.filter(app => app.department === department);
+            
+            if (deptApplications.length === 0) {
+                showMessage(`No applications found for ${departmentNames[department]}`, 'error');
+                return;
+            }
+
+            const wb = XLSX.utils.book_new();
+            const ws = createWorksheet(deptApplications, department);
+            XLSX.utils.book_append_sheet(wb, ws, departmentNames[department]);
+
+            const fileName = `SCOPE_Recruitment_${departmentNames[department]}_${new Date().toISOString().split('T')[0]}.xlsx`;
+            XLSX.writeFile(wb, fileName);
+            
+            showMessage(`Exported ${deptApplications.length} ${departmentNames[department]} applications to ${fileName}`, 'success');
+        }
+
+        function createWorksheet(applications, department) {
+            // Define columns based on department
+            const baseColumns = ['Name', 'Email', 'Roll Number', 'Branch', 'CGPA', 'Active Backlogs', 'AWS Club Preference', 'Applied Date'];
+            
+            const departmentColumns = {
+                technical: ['Why Technical', 'Technical Skills', 'Projects', 'Project Links', 'GitHub Profile', 'LinkedIn Profile', 'Technical Rating'],
+                graphic: ['Why Graphic Design', 'Design Tools', 'Design Experience', 'Design Links', 'GitHub Profile', 'LinkedIn Profile', 'Design Rating'],
+                photography: ['Why Photo/Video', 'Editing Tools', 'Shooting Devices', 'Photo/Video Works', 'Portfolio Links', 'GitHub Profile', 'LinkedIn Profile', 'Photo/Video Rating'],
+                external: ['Why External Affairs', 'External Role', 'External Skills', 'External Projects', 'External Links', 'GitHub Profile', 'LinkedIn Profile', 'Communication Rating']
+            };
+
+            const columns = [...baseColumns, ...departmentColumns[department], 'Why SCOPE'];
+            
+            // Create header row
+            const data = [columns];
+            
+            // Add application data
+            applications.forEach(app => {
+                const row = [
+                    app.name || '',
+                    app.email || '',
+                    app.rollNumber || '',
+                    app.branch || '',
+                    app.cgpa || '',
+                    app.activeBacklogs || '',
+                    app.awsPreference || '',
+                    new Date(app.timestamp).toLocaleDateString()
+                ];
+                //by vedansh sharma
+                // Add department-specific data
+                if (department === 'technical') {
+                    row.push(
+                        app.whyTechnical || '',
+                        app.technicalSkills || '',
+                        app.projects || '',
+                        app.projectLinks || '',
+                        app.githubProfileTechnical || '',
+                        app.linkedinProfileTechnical || '',
+                        app.technicalRating || ''
+                    );
+                } else if (department === 'graphic') {
+                    row.push(
+                        app.whyGraphic || '',
+                        app.designTools || '',
+                        app.designExperience || '',
+                        app.designLinks || '',
+                        app.githubProfileGraphic || '',
+                        app.linkedinProfileGraphic || '',
+                        app.designRating || ''
+                    );
+                } else if (department === 'photography') {
+                    row.push(
+                        app.whyPhotography || '',
+                        app.editingTools || '',
+                        Array.isArray(app.shootingDevices) ? app.shootingDevices.join(', ') : app.shootingDevices || '',
+                        Array.isArray(app.photoVideoWorks) ? app.photoVideoWorks.join(', ') : app.photoVideoWorks || '',
+                        app.photoVideoLinks || '',
+                        app.githubProfilePhotography || '',
+                        app.linkedinProfilePhotography || '',
+                        app.photoVideoRating || ''
+                    );
+                } else if (department === 'external') {
+                    row.push(
+                        app.whyExternal || '',
+                        Array.isArray(app.externalRole) ? app.externalRole.join(', ') : app.externalRole || '',
+                        app.externalSkills || '',
+                        app.externalProjects || '',
+                        app.externalLinks || '',
+                        app.githubProfileExternal || '',
+                        app.linkedinProfileExternal || '',
+                        app.externalRating || ''
+                    );
+                }
+
+                row.push(app.whyScope || '');
+                data.push(row);
+            });
+
+            return XLSX.utils.aoa_to_sheet(data);
+        }
+
+        function refreshData() {
+            showMessage('Refreshing data...', 'success');
+            loadApplications();
+        }
+
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = `<div class="${type}">${message}</div>`;
+            
+            setTimeout(() => {
+                messageDiv.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html> 

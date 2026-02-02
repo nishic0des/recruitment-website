@@ -1,0 +1,48 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /firebase-config.js
+Disallow: /*.js$
+Disallow: /admin
+Disallow: /config
+
+# Specifically block HTTrack and similar tools
+User-agent: HTTrack
+Disallow: /
+
+User-agent: wget
+Disallow: /
+
+User-agent: WebCopier
+Disallow: /
+
+User-agent: WebZIP
+Disallow: /
+
+User-agent: WebReaper
+Disallow: /
+
+User-agent: Teleport
+Disallow: /
+
+User-agent: TeleportPro
+Disallow: /
+
+User-agent: WebStripper
+Disallow: /
+
+User-agent: NetZip
+Disallow: /
+
+User-agent: FlashGet
+Disallow: /
+
+User-agent: Go-http-client
+Disallow: /
+
+# Allow only main page for legitimate crawlers
+Allow: /index.html
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+
+Crawl-delay: 86400 
